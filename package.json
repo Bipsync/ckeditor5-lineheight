@@ -10,57 +10,75 @@
     "ckeditor5-plugin",
     "ckeditor5-package-generator"
   ],
-  "main": "src/index.js",
-  "license": "MIT",
-  "engines": {
-    "node": ">=18.0.0",
-    "npm": ">=5.7.1"
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./*": "./dist/*",
+    "./browser/*": null,
+    "./package.json": "./package.json"
   },
+  "license": "MIT",
   "files": [
-    "lang",
-    "src",
-    "theme",
     "dist",
     "ckeditor5-metadata.json"
   ],
-  "devDependencies": {
-    "@ckeditor/ckeditor5-dev-build-tools": "43.0.0",
-    "@ckeditor/ckeditor5-inspector": ">=4.1.0",
-    "@ckeditor/ckeditor5-package-tools": "^2.1.1",
-    "ckeditor5": "latest",
-    "eslint": "^7.32.0",
-    "eslint-config-ckeditor5": ">=7.1.1",
-    "http-server": "^14.1.0",
-    "husky": "^4.2.5",
-    "lint-staged": "^10.2.6",
-    "stylelint": "^13.13.1",
-    "stylelint-config-ckeditor5": ">=7.1.1"
+  "engines": {
+    "node": ">=26.10.0"
   },
   "peerDependencies": {
-    "ckeditor5": ">=42.0.0 || ^0.0.0-nightly"
+    "@ckeditor/ckeditor5-core": ">=48.0.0 || ^0.0.0-nightly || ^0.0.0-internal",
+    "ckeditor5": ">=48.0.0 || ^0.0.0-nightly || ^0.0.0-internal"
+  },
+  "devDependencies": {
+    "@ckeditor/ckeditor5-core": "latest",
+    "@ckeditor/ckeditor5-dev-build-tools": "^65.0.0",
+    "@ckeditor/ckeditor5-dev-translations": "^65.0.0",
+    "@ckeditor/ckeditor5-inspector": "^5.0.4",
+    "@vitest/browser-playwright": "^4.1.7",
+    "@vitest/coverage-istanbul": "^4.1.7",
+    "ckeditor5": "latest",
+    "eslint": "^10.0.0",
+    "eslint-config-ckeditor5": "^20.1.0",
+    "eslint-plugin-ckeditor5-rules": "^20.1.0",
+    "globals": "^16.1.0",
+    "husky": "^4.2.5",
+    "lint-staged": "^10.2.6",
+    "playwright": "^1.65.2",
+    "typescript": "5.5.4",
+    "vite": "^8.1.2",
+    "vitest": "^4.1.7"
   },
   "scripts": {
-    "build:dist": "node ./scripts/build-dist.mjs",
-    "lint": "eslint \"**/*.js\" --quiet",
-    "start": "ckeditor5-package-tools start",
-    "stylelint": "stylelint --quiet --allow-empty-input 'theme/**/*.css'",
-    "test": "ckeditor5-package-tools test",
-    "prepare": "yarn run build:dist",
-    "translations:collect": "ckeditor5-package-tools translations:collect",
-    "translations:download": "ckeditor5-package-tools translations:download",
-    "translations:upload": "ckeditor5-package-tools translations:upload"
+    "start": "vite",
+    "build": "yarn run build:npm && yarn run build:browser",
+    "build:npm": "vite build --mode npm",
+    "build:browser": "vite build --mode browser",
+    "test": "vitest",
+    "test:debug": "vitest --inspect-brk --no-file-parallelism --browser.headless=false",
+    "lint": "eslint",
+    "translations:synchronize": "node ./scripts/synchronize-translations.js",
+    "translations:validate": "node ./scripts/synchronize-translations.js --validate-only",
+    "prepublishOnly": "yarn run build"
   },
   "lint-staged": {
-    "**/*.js": [
-      "eslint --quiet"
-    ],
-    "**/*.css": [
-      "stylelint --quiet --allow-empty-input"
+    "**/*": [
+      "eslint"
     ]
   },
   "husky": {
     "hooks": {
       "pre-commit": "lint-staged"
+    }
+  },
+  "resolutions": {
+    "sugarss": "^5.0.1",
+    "tar": "^8.0.2"
+  },
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
+  "dependenciesMeta": {
+    "husky": {
+      "built": true
     }
   }
 }
