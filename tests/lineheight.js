@@ -1,3 +1,4 @@
+import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import {
 	Essentials,
 	Paragraph,
@@ -6,8 +7,6 @@ import {
 } from 'ckeditor5';
 
 import LineHeight from '../src/LineHeight.js';
-
-/* global document */
 
 describe( 'LineHeight', () => {
 	it( 'should be named', () => {
@@ -21,7 +20,9 @@ describe( 'LineHeight', () => {
 			domElement = document.createElement( 'div' );
 			document.body.appendChild( domElement );
 
-			editor = await ClassicEditor.create( domElement, {
+			editor = await ClassicEditor.create( {
+				attachTo: domElement,
+				licenseKey: 'GPL',
 				plugins: [
 					Paragraph,
 					Heading,
