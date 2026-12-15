@@ -193,7 +193,7 @@ __metadata:
     ckeditor5: "npm:latest"
     eslint: "npm:^10.0.0"
     eslint-config-ckeditor5: "npm:^20.1.0"
-    eslint-plugin-ckeditor5-rules: "npm:^20.1.0"
+    eslint-plugin-ckeditor5-rules: "npm:^24.0.0"
     globals: "npm:^16.1.0"
     husky: "npm:^4.2.5"
     lint-staged: "npm:^10.2.6"
@@ -3247,6 +3247,21 @@ __metadata:
     validate-npm-package-name: "npm:^6.0.0"
     yaml: "npm:^2.8.0"
   checksum: 10c0/00e890e6198770ef0256011bf7304811462230b5193f145d2ce480b62d293c5b894057fe95339fce2e869446697700ee9634b8db2496aa2351dc135c74d464a3
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-ckeditor5-rules@npm:^24.0.0":
+  version: 24.0.0
+  resolution: "eslint-plugin-ckeditor5-rules@npm:24.0.0"
+  dependencies:
+    "@es-joy/jsdoccomment": "npm:^0.50.2"
+    "@eslint/css-tree": "npm:^4.0.4"
+    enhanced-resolve: "npm:^5.15.0"
+    resolve.exports: "npm:^2.0.2"
+    upath: "npm:^2.0.1"
+    validate-npm-package-name: "npm:^6.0.0"
+    yaml: "npm:^2.8.0"
+  checksum: 10c0/8036b28eee22d52f5581682642374a20a9666fd6502ca1b57ad953688f1aa84d3d47f183bb2b44816a8d127045d9a8604978d9f88b2b0b5431c7bf4f07672be1
   languageName: node
   linkType: hard
 
